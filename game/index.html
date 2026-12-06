@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vela Survey — Chart the Shattered Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">VELA SURVEY <span>· SV Meridian · Shattered Reach charting run</span></div>
+  <div id="objective">Survey 420 DATA, then return to Meridian Anchorage.</div>
+</header>
+<main id="layout">
+  <div id="leftcol">
+  <section id="stage">
+    <canvas id="game" width="880" height="470"></canvas>
+    <div id="banner"></div>
+    <div id="title" class="overlay">
+      <h1>VELA SURVEY</h1>
+      <p class="tag">Chart the Shattered Reach. Come home with the data.</p>
+      <p>Fly the survey ship <b>SV Meridian</b> from Meridian Anchorage. Scan to reveal planets,
+      wrecks, ruins and anomalies — deeper sites pay more survey DATA. Fuel and the mission
+      clock make every route a decision: caches refill you, beacons chart the whole Reach,
+      radiation shoals bite, and three lore ruins complete the deep chart.</p>
+      <p class="controls"><b>W / ↑</b> thrust · <b>A D / ← →</b> turn · <b>S / ↓</b> brake ·
+      <b>hold mouse</b> steer + thrust · <b>Space / E / click</b> scan · <b>F</b> log site · <b>P</b> pause</p>
+      <button id="start-btn">Begin survey run</button>
+    </div>
+    <div id="pause" class="overlay" style="display:none">
+      <h1>PAUSED</h1>
+      <p>Drifting safe. The clock is held.</p>
+      <button id="resume-btn">Resume flight</button>
+    </div>
+    <div id="end" class="overlay" style="display:none">
+      <h1 id="end-title">RUN OVER</h1>
+      <p id="end-body"></p>
+      <button id="again-btn">Fly again (R)</button>
+    </div>
+  </section>
+  <div class="card" id="logcard">
+    <h2>DISCOVERY LOG — WHAT WAS FOUND</h2>
+    <ul id="log"></ul>
+  </div>
+  </div>
+  <aside id="panel">
+    <div class="card">
+      <h2>SHIP INSTRUMENTS</h2>
+      <div class="row"><span>FUEL</span><b id="fuel-num">100</b></div>
+      <div class="meter"><div id="fuel-bar" class="fill"></div></div>
+      <div class="row"><span>HULL</span><b id="hull-num">100</b></div>
+      <div class="meter"><div id="hull-bar" class="fill"></div></div>
+      <div class="grid">
+        <div><span>SURVEY DATA</span><b id="data-num">0</b></div>
+        <div><span>SAMPLES</span><b id="sample-num">0</b></div>
+        <div><span>MISSION CLOCK</span><b id="time-num">6:00</b></div>
+        <div><span>SITES LOGGED</span><b id="found-num">0 / 18</b></div>
+        <div><span>POSITION</span><b id="pos-num">380, 1500</b></div>
+        <div><span>SPEED</span><b id="speed-num">0</b></div>
+      </div>
+      <div class="row"><span>NEAREST SITE</span><b id="nearest-num">—</b></div>
+    </div>
+    <div class="card">
+      <h2>STAR CHART</h2>
+      <canvas id="minimap" width="300" height="170"></canvas>
+      <p class="legend">white = you · green = home · gold = scanned · violet = uncharted · grey = logged</p>
+    </div>
+    <div class="card">
+      <h2>CONTROLS</h2>
+      <p class="small">W/↑ thrust · A D turn · S brake · hold mouse to steer · Space/E/click scan · F log site · P pause · R restart</p>
+    </div>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
